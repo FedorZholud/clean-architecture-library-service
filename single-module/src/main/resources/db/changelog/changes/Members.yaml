@@ -29,6 +29,15 @@ databaseChangeLog:
                   constraints:
                     nullable: false
               - column:
+                  name: email
+                  type: VARCHAR(254)
+                  constraints:
+                    unique: true
+                    nullable: false
+              - column:
+                  name: phone_number
+                  type: VARCHAR(30)
+              - column:
                   name: is_active
                   type: boolean
                   constraints:
