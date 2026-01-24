@@ -7,7 +7,7 @@ import org.springframework.stereotype.Component
 
 @Component
 @Profile("dev")
-internal class LoggingLendingNotificationAdapter : LendingNotificationPort {
+class LoggingLendingNotificationAdapter : LendingNotificationPort {
     override fun sendConfirmation(notification: LendingConfirmationNotification) {
         println("DEV notification: $notification")
     }

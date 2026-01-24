@@ -64,6 +64,7 @@ internal class LendingService(
                 email = member.email,
                 bookTitle = book.title,
                 dueAt = savedLoan.dueAt,
+                phoneNumber = member.phoneNumber,
             )
         )
 

@@ -39,6 +39,7 @@ interface LendingNotificationPort {
  */
 data class LendingConfirmationNotification(
     val email: String,
+    val phoneNumber: String? = null,
     val bookTitle: String,
-    val dueAt: OffsetDateTime
+    val dueAt: OffsetDateTime,
 )

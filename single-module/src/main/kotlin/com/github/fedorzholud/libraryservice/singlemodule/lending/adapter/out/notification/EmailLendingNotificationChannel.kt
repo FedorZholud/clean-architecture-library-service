@@ -1,7 +1,6 @@
 package com.github.fedorzholud.libraryservice.singlemodule.lending.adapter.out.notification
 
 import com.github.fedorzholud.libraryservice.singlemodule.lending.application.port.out.LendingConfirmationNotification
-import com.github.fedorzholud.libraryservice.singlemodule.lending.application.port.out.LendingNotificationPort
 import org.springframework.context.annotation.Profile
 import org.springframework.mail.SimpleMailMessage
 import org.springframework.mail.javamail.JavaMailSender
@@ -11,9 +10,9 @@ import java.time.format.DateTimeFormatter
 
 @Component
 @Profile("!dev")
-internal class EmailLendingNotificationAdapter(
+class EmailLendingNotificationChannel(
     private val mailSender: JavaMailSender,
-) : LendingNotificationPort {
+) : LendingNotificationChannel {
 
     override fun sendConfirmation(notification: LendingConfirmationNotification) {
         val text = emailText(
@@ -34,7 +33,6 @@ internal class EmailLendingNotificationAdapter(
         "You borrowed '$bookTitle'. Please return it until ${dueAt.format(DATE_FORMATTER)}."
 
     private companion object {
-        private val DATE_FORMATTER: DateTimeFormatter =
-            DateTimeFormatter.ofPattern("dd.MM.yyyy")
+        private val DATE_FORMATTER = DateTimeFormatter.ofPattern("dd.MM.yyyy")
     }
 }
