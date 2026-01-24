@@ -2,7 +2,7 @@ package com.github.fedorzholud.libraryservice.singlemodule.lending.adapter.out.n
 
 import com.fasterxml.jackson.annotation.JsonProperty
 
-data class SendNotificationDto(
+data class SendNotificationMessage(
     @JsonProperty("email", required = true) val email: String,
     @JsonProperty("phoneNumber") val phoneNumber: String? = null,
     @JsonProperty("message", required = true) val message: String,
