@@ -16,7 +16,6 @@ fun Book.toDto(): BookDto =
     BookDto(
         id = id.value,
         title = title,
-        isAvailable = isAvailable,
         createdAt = createdAt,
     )
 
@@ -24,7 +23,6 @@ fun BookEntity.toDomain(): Book =
     Book(
         id = BookId(id),
         title = title,
-        isAvailable = isAvailable,
         createdAt = createdAt,
     )
 
@@ -32,6 +30,5 @@ internal fun Book.toEntity(): BookEntity =
     BookEntity(
         id = id.value,
         title = title,
-        isAvailable = isAvailable,
         createdAt = createdAt,
     )

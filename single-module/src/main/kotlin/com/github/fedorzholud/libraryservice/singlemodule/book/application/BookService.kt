@@ -19,7 +19,6 @@ internal class BookService(
         val book = Book(
             id = BookId(),
             title = command.title,
-            isAvailable = true,
         )
 
         return bookRepository.saveBook(book)

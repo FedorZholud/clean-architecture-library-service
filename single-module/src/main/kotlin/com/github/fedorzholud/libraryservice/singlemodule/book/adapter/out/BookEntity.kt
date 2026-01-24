@@ -14,9 +14,6 @@ class BookEntity(
     @Column(name = "title", nullable = false)
     val title: String,
 
-    @Column(name = "is_available", nullable = false)
-    val isAvailable: Boolean,
-
     @Column(name = "created_at", nullable = false)
     val createdAt: OffsetDateTime
 )

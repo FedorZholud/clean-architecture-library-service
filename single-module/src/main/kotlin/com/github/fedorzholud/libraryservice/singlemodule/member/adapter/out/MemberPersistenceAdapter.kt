@@ -19,5 +19,4 @@ class MemberPersistenceAdapter(
 
     override fun memberById(memberId: MemberId): Member? =
         memberJpaRepository.findById(memberId.value)?.toDomain()
-
 }

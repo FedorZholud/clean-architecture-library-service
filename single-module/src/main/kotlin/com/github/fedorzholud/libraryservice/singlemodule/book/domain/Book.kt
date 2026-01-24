@@ -6,7 +6,6 @@ import java.util.*
 data class Book(
     val id: BookId,
     val title: String,
-    val isAvailable: Boolean,
     val createdAt: OffsetDateTime = OffsetDateTime.now(),
 )
 

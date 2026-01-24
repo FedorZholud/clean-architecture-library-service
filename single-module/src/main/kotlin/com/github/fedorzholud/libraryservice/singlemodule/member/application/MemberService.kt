@@ -11,7 +11,7 @@ import org.springframework.transaction.annotation.Transactional
 
 @Service
 @Transactional
-class MemberService(
+internal class MemberService(
     private val memberRepository: MemberRepository
 ) : MemberFacade {
 
@@ -41,6 +41,6 @@ class MemberService(
                 memberId.value.toString().replace("-", "").take(8).uppercase()
 
     companion object {
-        const val MEMBERSHIP_NUMBER_PREFIX = "LIB-"
+        private const val MEMBERSHIP_NUMBER_PREFIX = "LIB-"
     }
 }
