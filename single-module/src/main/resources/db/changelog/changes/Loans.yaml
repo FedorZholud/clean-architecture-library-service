@@ -61,3 +61,20 @@ databaseChangeLog:
         - dropIndex:
             tableName: loans
             indexName: idx_loans_member_returned_at
+
+  - changeSet:
+      id: 5
+      author: fedorzholud
+      changes:
+        - createIndex:
+            tableName: loans
+            indexName: idx_loans_book_returned_at
+            columns:
+              - column:
+                  name: book_id
+              - column:
+                  name: returned_at
+      rollback:
+        - dropIndex:
+            tableName: loans
+            indexName: idx_loans_book_returned_at
