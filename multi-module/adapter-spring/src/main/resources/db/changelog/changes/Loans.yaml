@@ -1,0 +1,80 @@
+databaseChangeLog:
+  - changeSet:
+      id: 3
+      author: fedorzholud
+      changes:
+        - createTable:
+            tableName: loans
+            columns:
+              - column:
+                  name: id
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: book_id
+                  type: uuid
+                  constraints:
+                    foreignKeyName: fk_loans_book
+                    referencedTableName: books
+                    referencedColumnNames: id
+                    nullable: false
+              - column:
+                  name: member_id
+                  type: uuid
+                  constraints:
+                    foreignKeyName: fk_loans_member
+                    referencedTableName: members
+                    referencedColumnNames: id
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: due_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: returned_at
+                  type: TIMESTAMP
+      rollback:
+        - dropTable:
+            tableName: loans
+
+  - changeSet:
+      id: 4
+      author: fedorzholud
+      changes:
+        - createIndex:
+            tableName: loans
+            indexName: idx_loans_member_returned_at
+            columns:
+              - column:
+                  name: member_id
+              - column:
+                  name: returned_at
+      rollback:
+        - dropIndex:
+            tableName: loans
+            indexName: idx_loans_member_returned_at
+
+  - changeSet:
+      id: 5
+      author: fedorzholud
+      changes:
+        - createIndex:
+            tableName: loans
+            indexName: idx_loans_book_returned_at
+            columns:
+              - column:
+                  name: book_id
+              - column:
+                  name: returned_at
+      rollback:
+        - dropIndex:
+            tableName: loans
+            indexName: idx_loans_book_returned_at
