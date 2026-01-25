@@ -1,0 +1,7 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/changes/Members.yaml
+  - include:
+      file: db/changelog/changes/Books.yaml
+  - include:
+      file: db/changelog/changes/Loans.yaml
