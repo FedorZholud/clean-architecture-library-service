@@ -1,0 +1,11 @@
+package com.github.fedorzholud.libraryservice.multimodule.book.adapter.`in`
+
+import com.fasterxml.jackson.annotation.JsonProperty
+import java.time.OffsetDateTime
+import java.util.*
+
+data class BookDto(
+    @JsonProperty("id", required = true) val id: UUID,
+    @JsonProperty("title", required = true) val title: String,
+    @JsonProperty("createdAt", required = true) val createdAt: OffsetDateTime,
+)
